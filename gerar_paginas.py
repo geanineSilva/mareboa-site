@@ -47,14 +47,14 @@ def topo(titulo, descricao, url, extra_head=""):
 <body>
 <header class="bar"><div class="wrap">
   <a class="logo" href="/" aria-label="Maré Boa">MAR<svg class="e-onda" viewBox="0 0 18 22" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><path d="M8.5 -2.5 12 -6"/><path d="M1.5 3c2.6-2.2 5-.1 7.5 0s4.9-2.2 7.5 0M1.5 11c2.6-2.2 5-.1 7.5 0s4.9-2.2 7.5 0M1.5 19c2.6-2.2 5-.1 7.5 0s4.9-2.2 7.5 0"/></svg><span class="logo-boa">BOA</span></a>
-  <nav class="menu"><a href="/">Início</a><a href="/pontos/">Pontos de pesca</a><a class="btn btn-accent" href="/#testar">Quero testar</a></nav>
+  <nav class="menu"><a href="/">Início</a><a href="/pontos/">Pontos de pesca</a><a class="btn btn-accent" href="/baixar/">Baixar o app</a></nav>
 </div></header>
 """
 
 
 RODAPE = """<footer><div class="wrap">
   <div><strong>MARÉ BOA</strong><p>App de pesca da Grande Florianópolis. Feito em Floripa, por quem pesca, para quem pesca.</p></div>
-  <div><a href="/pontos/">Pontos de pesca</a><a href="/#testar">Quero testar o app</a></div>
+  <div><a href="/pontos/">Pontos de pesca</a><a href="/baixar/">Baixar o app</a></div>
   <div><a href="/privacidade/">Privacidade</a><a href="mailto:mareboa.app@gmail.com">mareboa.app@gmail.com</a></div>
 </div></footer>
 </body>
@@ -71,7 +71,7 @@ def chamada_app(nome):
       <li>Água limpa ou suja confirmada por quem está lá</li>
       <li>Seus pontos favoritos e sua Sala de Troféus</li>
     </ul>
-    <a class="btn btn-accent" href="/#testar">Quero testar o app</a>
+    <a class="btn btn-accent" href="/baixar/">Baixar o app</a>
     <small>Gratuito, sem anúncios, para Android.</small>
   </section>"""
 
@@ -178,7 +178,7 @@ def pagina_lista(todos):
 </main>
 <section class="band"><div class="wrap">
   <div><h2>Planeje sua próxima pesca</h2><p>Melhor janela hora a hora, equipamento indicado e seus pontos favoritos no app.</p></div>
-  <a class="btn btn-accent" href="/#testar">Quero testar o app</a>
+  <a class="btn btn-accent" href="/baixar/">Baixar o app</a>
 </div></section>
 """ + RODAPE
 
