@@ -183,35 +183,47 @@
     return new Date(g.year + "-" + g.month + "-" + g.day + "T" + g.hour + ":" + g.minute + ":00");
   }
 
-  function load(lat, lon) {
-    var base = "latitude=" + lat + "&longitude=" + lon + "&timezone=America%2FSao_Paulo&forecast_days=2";
+  function build(w, m) {
+    var wh = w.hourly || {}, mh = (m || {}).hourly || {}, mIdx = {};
+    (mh.time || []).forEach(function (t, i) { mIdx[t] = i; });
+    var list = (wh.time || []).map(function (t, i) {
+      var j = mIdx[t];
+      return { time: parse(t), wind: num(wh.wind_speed_10m[i]), gust: num(wh.wind_gusts_10m[i]),
+        rain: num(wh.precipitation[i]), code: num(wh.weather_code[i]),
+        wave: j === undefined ? null : num(mh.wave_height[j]), sea: j === undefined ? null : num(mh.sea_level_height_msl[j]) };
+    });
+    var sun = {};
+    ((w.daily || {}).time || []).forEach(function (d, i) {
+      var sr = parse(w.daily.sunrise[i]), ss = parse(w.daily.sunset[i]); sun[dayKey(sr)] = [sr, ss];
+    });
+    var c = w.current, now = nowInSaoPaulo(), current = null;
+    if (c && c.time && Math.abs(hours(parse(c.time), now)) <= 0.75) {
+      current = { rain: num(c.precipitation), code: num(c.weather_code), wind: num(c.wind_speed_10m), gust: num(c.wind_gusts_10m) };
+    }
+    return { list: list, sun: sun, current: current, now: now };
+  }
+
+  // Busca vários pontos de uma vez (a Open-Meteo aceita coordenadas separadas por vírgula)
+  function loadMany(pts) {
+    var lats = pts.map(function (p) { return p.lat; }).join(","), lons = pts.map(function (p) { return p.lon; }).join(",");
+    var base = "latitude=" + lats + "&longitude=" + lons + "&timezone=America%2FSao_Paulo&forecast_days=2";
     var wUrl = "https://api.open-meteo.com/v1/forecast?" + base + "&past_days=3" +
       "&hourly=wind_speed_10m,wind_gusts_10m,precipitation,weather_code&daily=sunrise,sunset" +
       "&current=precipitation,weather_code,wind_speed_10m,wind_gusts_10m";
     var mUrl = "https://marine-api.open-meteo.com/v1/marine?" + base + "&past_days=3" +
       "&hourly=wave_height,sea_level_height_msl&cell_selection=sea";
+    function arr(x) { return Array.isArray(x) ? x : [x]; }
     return Promise.all([
       fetch(wUrl).then(function (r) { if (!r.ok) throw new Error("clima"); return r.json(); }),
-      fetch(mUrl).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+      fetch(mUrl).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; })
     ]).then(function (res) {
-      var w = res[0], m = res[1] || {}, wh = w.hourly || {}, mh = m.hourly || {}, mIdx = {};
-      (mh.time || []).forEach(function (t, i) { mIdx[t] = i; });
-      var list = (wh.time || []).map(function (t, i) {
-        var j = mIdx[t];
-        return { time: parse(t), wind: num(wh.wind_speed_10m[i]), gust: num(wh.wind_gusts_10m[i]),
-          rain: num(wh.precipitation[i]), code: num(wh.weather_code[i]),
-          wave: j === undefined ? null : num(mh.wave_height[j]), sea: j === undefined ? null : num(mh.sea_level_height_msl[j]) };
-      });
-      var sun = {};
-      ((w.daily || {}).time || []).forEach(function (d, i) {
-        var sr = parse(w.daily.sunrise[i]), ss = parse(w.daily.sunset[i]); sun[dayKey(sr)] = [sr, ss];
-      });
-      var c = w.current, now = nowInSaoPaulo(), current = null;
-      if (c && c.time && Math.abs(hours(parse(c.time), now)) <= 0.75) {
-        current = { rain: num(c.precipitation), code: num(c.weather_code), wind: num(c.wind_speed_10m), gust: num(c.wind_gusts_10m) };
-      }
-      return { list: list, sun: sun, current: current, now: now };
+      var ws = arr(res[0]), ms = arr(res[1]);
+      return pts.map(function (p, i) { return build(ws[i] || {}, ms[i]); });
     });
+  }
+
+  function load(lat, lon) {
+    return loadMany([{ lat: lat, lon: lon }]).then(function (r) { return r[0]; });
   }
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -240,6 +252,38 @@
         render(el, s);
       }).catch(function () {
         el.innerHTML = '<p class="src">Não foi possível carregar a previsão agora. Tente de novo em alguns minutos.</p>';
+      });
+    },
+    // Lista de pontos: nota de agora em cada cartão e os 3 melhores no topo
+    lista: function (topoEl, pts) {
+      var cards = {}, mes = nowInSaoPaulo().getMonth() + 1;
+      pts.forEach(function (p) {
+        var card = document.querySelector('[data-ponto="' + p.pagina + '"]');
+        if (!card) return;
+        cards[p.pagina] = card.querySelector(".agora");
+        var peixes = ((p.peixes || {})[mes] || "").split(";").map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 3);
+        if (peixes.length) card.querySelector(".sai").textContent = "Sai agora: " + peixes.join(", ");
+      });
+      loadMany(pts).then(function (dados) {
+        var res = pts.map(function (p, i) {
+          var s = summarize(dados[i].list, dados[i].sun, dados[i].current, kindOf(p.tipo), dados[i].now);
+          return s ? { p: p, s: s } : null;
+        }).filter(Boolean);
+        res.forEach(function (r) {
+          var el = cards[r.p.pagina];
+          if (el) el.innerHTML = '<b class="lv-' + r.s.now.level + '">' + r.s.now.score + "</b><span>" + esc(r.s.headline) + "</span>";
+        });
+        var rank = res.filter(function (r) { return r.s.now.level !== "evite"; })
+          .sort(function (a, b) { return b.s.now.score - a.s.now.score; }).slice(0, 3);
+        if (!rank.length || !topoEl) return;
+        if (!rank.some(function (r) { return r.s.now.level === "bom"; })) topoEl.querySelector("h2").textContent = "Melhores agora";
+        topoEl.querySelector(".top3").innerHTML = rank.map(function (r, i) {
+          return '<a class="tcard" href="/pontos/' + r.p.pagina + '/"><b class="score lv-' + r.s.now.level + '">' + r.s.now.score +
+            '</b><div><small>' + (i + 1) + "º · " + esc(r.p.cidade) + "</small><strong>" + esc(r.p.nome) + "</strong><span>" + esc(r.s.headline) + "</span></div></a>";
+        }).join("");
+        topoEl.hidden = false;
+      }).catch(function () {
+        Object.keys(cards).forEach(function (k) { if (cards[k]) cards[k].innerHTML = ""; });
       });
     },
     peixesDoMes: function (el, porMes) {
