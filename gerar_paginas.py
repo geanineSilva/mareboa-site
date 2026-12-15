@@ -42,7 +42,7 @@ def topo(titulo, descricao, url, extra_head=""):
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Roboto:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="/pontos/pontos.css?v=4">
+<link rel="stylesheet" href="/pontos/pontos.css?v=5">
 {extra_head}</head>
 <body>
 <header class="bar"><div class="wrap">
@@ -139,7 +139,7 @@ def pagina_ponto(p, todos, hoje):
     </section>
   </aside>
 </div>
-<script src="/pontos/condicoes.js?v=3"></script>
+<script src="/pontos/condicoes.js?v=4"></script>
 <script>
   MareBoa.mostrar(document.getElementById("condicao"), {p['lat']}, {p['lon']}, {json.dumps(p['tipo'])});
   MareBoa.peixesDoMes(document.getElementById("peixes"), {json.dumps(p['peixes'], ensure_ascii=False)});
@@ -155,11 +155,13 @@ def pagina_lista(todos):
     por_cidade = {}
     for p in sorted(todos, key=lambda x: (x["cidade"], x["nome"])):
         por_cidade.setdefault(p["cidade"], []).append(p)
+    dados_js = [{k: p[k] for k in ("pagina", "nome", "cidade", "tipo", "lat", "lon", "peixes")} for p in todos]
     blocos = []
     for cidade, pontos in por_cidade.items():
         cards = "\n".join(
-            f'      <a class="pcard" href="/pontos/{p["pagina"]}/"><strong>{e(p["nome"])}</strong>'
-            f'<span>{e(p["ambiente"])}</span><em>Ver condição de agora</em></a>'
+            f'      <a class="pcard" href="/pontos/{p["pagina"]}/" data-ponto="{e(p["pagina"])}"><strong>{e(p["nome"])}</strong>'
+            f'<span>{e(p["ambiente"])}</span><span class="sai"></span>'
+            f'<div class="agora"><i>Vendo como está…</i></div></a>'
             for p in pontos)
         blocos.append(f"""  <section class="cidade">
     <h2>{e(cidade)}</h2>
@@ -174,12 +176,21 @@ def pagina_lista(todos):
   <p>Escolha o ponto e veja como está pra pescar agora: vento, chuva, maré e o que costuma sair.</p>
 </div></section>
 <main class="wrap" style="padding-top:36px;padding-bottom:20px">
+  <section class="melhores" id="melhores" hidden>
+    <h2>Onde tá boa agora</h2>
+    <div class="top3"></div>
+  </section>
 {chr(10).join(blocos)}
+  <p class="src">Nota do Maré Boa pelo vento, chuva, ondas, maré e horário. Dados: Open-Meteo. Não é previsão de captura.</p>
 </main>
 <section class="band"><div class="wrap">
   <div><h2>Planeje sua próxima pesca</h2><p>Melhor janela hora a hora, equipamento indicado e seus pontos favoritos no app.</p></div>
   <a class="btn btn-accent" href="/baixar/">Baixar o app</a>
 </div></section>
+<script src="/pontos/condicoes.js?v=4"></script>
+<script>
+  MareBoa.lista(document.getElementById("melhores"), {json.dumps(dados_js, ensure_ascii=False)});
+</script>
 """ + RODAPE
 
 
