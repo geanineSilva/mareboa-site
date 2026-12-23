@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maré Boa · App de pesca da Grande Florianópolis</title>
-<meta name="description" content="Pontos de pesca, vento, chuva, maré e lua hora a hora na Grande Florianópolis. App gratuito, sem anúncios.">
+<meta name="description" content="Pontos de pesca, vento, chuva, maré e lua hora a hora na Grande Florianópolis.">
 <link rel="canonical" href="https://mareboa.app.br/">
 <meta name="theme-color" content="#061827">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Maré Boa · Qual é a boa de hoje?">
-<meta property="og:description" content="Pontos de pesca, vento, chuva, maré e lua hora a hora na Grande Florianópolis. Gratuito e sem anúncios.">
+<meta property="og:description" content="Pontos de pesca, vento, chuva, maré e lua hora a hora na Grande Florianópolis.">
 <meta property="og:image" content="https://mareboa.app.br/img/destaque.jpg">
 <meta property="og:url" content="https://mareboa.app.br/">
 <link rel="icon" href="favicon.png" type="image/png">
@@ -25,7 +25,8 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Roboto:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="/pontos/pontos.css?v=4">
+<link rel="stylesheet" href="/pontos/pontos.css?v=9">
+<link rel="stylesheet" href="/parceria/parceria.css?v=8">
 <style>
 /* Página inicial: usa o mesmo estilo das páginas dos pontos (pontos/pontos.css) */
 .home-hero .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 40px; align-items: center; padding-top: 56px; padding-bottom: 56px; }
@@ -35,7 +36,7 @@
 .home-hero .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 .home-hero .btn-ghost { border: 2px solid rgba(255,255,255,.6); color: #fff; }
 .home-hero .facts-line { margin-top: 14px; font-size: 15px; opacity: .85; }
-@media (max-width: 860px) { .home-hero .wrap { grid-template-columns: minmax(0, 1fr); padding-top: 30px; padding-bottom: 36px; } .phone { display: none; } }
+@media (max-width: 860px) { .home-hero .wrap { grid-template-columns: minmax(0, 1fr); padding-top: 30px; padding-bottom: 36px; } .home-hero .phone { width: min(170px, 50%); } .home-hero .wrap > div:first-child { text-align: center; } .hero h1.hero-logo { margin-bottom: 26px; } }
 .section { padding-top: 56px; padding-bottom: 8px; }
 .section > h2 { font-size: clamp(30px, 4vw, 40px); }
 .lead { color: var(--soft); font-size: 18px; max-width: 44rem; margin: -4px 0 24px; }
@@ -74,6 +75,25 @@
 @media (max-width: 560px) { .safe { grid-template-columns: minmax(0, 1fr); } }
 .more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 20px; padding: 20px 24px; border-radius: 16px; background: var(--surface-soft); }
 .more p { margin: 0; max-width: 46rem; }
+.hero h1.hero-logo { font-size: clamp(72px, 21vw, 150px); line-height: .9; letter-spacing: .02em; margin: 0; white-space: nowrap; text-shadow: 0 6px 30px rgba(0,0,0,.35); }
+.home-hero { background: linear-gradient(90deg, rgba(6,24,39,.42), rgba(6,24,39,.12) 55%, rgba(6,24,39,0)), url(/img/hero.jpg) center / cover; }
+.home-hero .phone { width: min(230px, 100%); }
+@media (max-width: 860px) { .home-hero .phone { width: min(170px, 50%); } }
+.mapa-box { justify-self: center; width: 100%; max-width: 380px; }
+.mapa-cred { margin: 8px 0 0; font-size: 12px; color: #6B7C88; text-align: center; }
+.app-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 24px; background: #E4F1F7; box-shadow: 0 1px 2px rgba(6,24,39,.06), 0 8px 24px rgba(6,24,39,.07); }
+.home-nums { padding-top: 36px; }
+.parceiro-cta { background: #FFE7DB; }
+.mapa-wrap { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 40px; align-items: center; }
+.mapa { display: block; width: 100%; max-width: 380px; height: auto; aspect-ratio: 800 / 2012; justify-self: center; border-radius: 24px; box-shadow: 0 1px 2px rgba(6,24,39,.06), 0 8px 24px rgba(6,24,39,.07); }
+.mapa text { font: 700 30px "Barlow Condensed", sans-serif; fill: #061827; paint-order: stroke; stroke: #fff; stroke-width: 7px; stroke-linejoin: round; }
+.mapa .pin { opacity: 0; animation: cai .5s ease-out forwards; }
+.mapa .pulse { fill: #FF6B2C; opacity: 0; transform-box: fill-box; transform-origin: center; animation: pulsa 2.4s ease-out infinite; }
+@keyframes cai { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: none; } }
+@keyframes pulsa { 0% { opacity: .5; transform: scale(.4); } 70%, 100% { opacity: 0; transform: scale(2.6); } }
+@media (prefers-reduced-motion: reduce) { .mapa .pin { animation: none; opacity: 1; } .mapa .pulse { animation: none; } }
+@media (max-width: 860px) { .mapa-wrap { grid-template-columns: minmax(0, 1fr); gap: 20px; } .mapa { max-width: 400px; } }
+
 
 /* cards modernos: sem borda, sombra suave, ícone em círculo como no app */
 .feature { border: 0; border-radius: 20px; padding: 24px; box-shadow: 0 1px 2px rgba(6,24,39,.06), 0 8px 24px rgba(6,24,39,.07); transition: transform .2s, box-shadow .2s; }
@@ -100,22 +120,33 @@
 
 <header class="bar"><div class="wrap">
   <a class="logo" href="/" aria-label="Maré Boa">MAR<svg class="e-onda" viewBox="0 0 18 22" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><path d="M8.5 -2.5 12 -6"/><path d="M1.5 3c2.6-2.2 5-.1 7.5 0s4.9-2.2 7.5 0M1.5 11c2.6-2.2 5-.1 7.5 0s4.9-2.2 7.5 0M1.5 19c2.6-2.2 5-.1 7.5 0s4.9-2.2 7.5 0"/></svg><span class="logo-boa">BOA</span></a>
-  <nav class="menu"><a href="#app">O app</a><a href="/pontos/">Pontos de pesca</a><a class="btn btn-accent" href="/baixar/">Baixar o app</a></nav>
+  <nav class="menu"><a href="/">Início</a><a href="/pontos/">Pontos de pesca</a><a href="/parceria/">Parceria</a><a href="/parceria/#contato">Contato</a></nav>
+  <a class="btn btn-accent bar-cta" href="/baixar/">Baixar o app</a>
 </div></header>
 
 <section class="hero home-hero"><div class="wrap">
   <div>
-    <div class="where">App de pesca da Grande Florianópolis</div>
-    <h1>Qual é a boa de hoje?</h1>
-    <p>Maré, vento e lua traduzidos pra você. O Maré Boa mostra se o dia tá bom pra pescar e qual a melhor hora de ir.</p>
-    <div class="btns">
-      <a class="btn btn-accent" href="/baixar/">Baixar na Google Play</a>
-      <a class="btn btn-ghost" href="/pontos/">Ver os pontos</a>
-    </div>
-    <p class="facts-line">Gratuito · Sem anúncios · Android, na Google Play</p>
+    <h1 class="hero-logo" aria-label="Maré Boa">MAR<svg class="e-onda" viewBox="0 0 18 22" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><path d="M8.5 -2.5 12 -6"/><path d="M1.5 3c2.6-2.2 5-.1 7.5 0s4.9-2.2 7.5 0M1.5 11c2.6-2.2 5-.1 7.5 0s4.9-2.2 7.5 0M1.5 19c2.6-2.2 5-.1 7.5 0s4.9-2.2 7.5 0"/></svg><span class="logo-boa">BOA</span></h1>
   </div>
   <div class="phone"><img src="img/1-inicio.webp" alt="Tela inicial do app Maré Boa" width="540" height="960"></div>
 </div></section>
+
+<section class="wrap section" id="parceria" style="padding-top:28px">
+  <div class="more parceiro-cta">
+    <p><b>Tem loja de pesca, isca ou equipamento?</b> Coloque sua loja no Maré Boa e apareça pra quem está indo pescar perto de você.</p>
+    <a class="btn btn-accent" href="/parceria/">Seja parceiro</a>
+  </div>
+</section>
+
+<section class="wrap section" id="app">
+  <h2>Do tempo ao peixe, tá tudo aqui</h2>
+  <p class="lead">Tudo pra sua pescaria num lugar só, pensado pra quem pesca na Grande Floripa.</p>
+  <video class="app-video" autoplay muted loop playsinline preload="metadata" poster="/img/app-cards.jpg?v=3" aria-label="Maré, vento, chuva, previsão do tempo, equipamento, isca e melhor horário: um app que simplifica tudo, o Maré Boa">
+    <source src="/img/app-cards.webm?v=3" type="video/webm">
+    <source src="/img/app-cards.mp4?v=3" type="video/mp4">
+  </video>
+</section>
+
 
 <section class="wrap section" id="pronto">
   <div class="pronto">
@@ -132,63 +163,37 @@
   </div>
 </section>
 
-<section class="wrap section" id="app">
-  <h2>Do tempo ao peixe, tá tudo aqui</h2>
-  <p class="lead">Tudo pra sua pescaria num lugar só, pensado pra quem pesca na Grande Floripa.</p>
-  <div class="features">
-    <div class="feature"><i class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><b>Previsão de pesca por hora</b><span>A hora boa e a hora de evitar em cada ponto.</span></div>
-    <div class="feature"><i class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9c2-2 4 2 6 0s4 2 6 0 4 2 6 0M3 15c2-2 4 2 6 0s4 2 6 0 4 2 6 0"/></svg></i><b>Maré, vento e chuva</b><span>Tudo junto, ao longo do dia.</span></div>
-    <div class="feature"><i class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></i><b>Fase da lua</b><span>Lua do dia, nascer e pôr do sol.</span></div>
-    <div class="feature"><i class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-11.5a7 7 0 0 1 14 0C19 14.5 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i><b>Pontos de pesca</b><span>Praias, costões e rios da região, com o caminho no mapa.</span></div>
-    <div class="feature"><i class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></i><b>Agora no ponto</b><span>Água limpa ou suja, confirmada por quem está lá.</span></div>
-    <div class="feature"><i class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/></svg></i><b>Sala de Troféus</b><span>Suas capturas com foto e seus pontos favoritos.</span></div>
-  </div>
-  <div class="more">
-    <p><b>Quer ver tudo isso funcionando?</b> A previsão completa, o equipamento indicado pra cada ponto e a sua Sala de Troféus ficam no app.</p>
-    <a class="btn btn-accent" href="/baixar/">Baixe o app</a>
-  </div>
-</section>
 
 <section class="wrap section" id="pontos">
-  <h2>Como está pra pescar hoje</h2>
-  <p class="lead">Veja a condição de agora em cada ponto: vento, chuva, maré e o que costuma sair.</p>
-  <div class="cards">
-<!-- pontos:inicio -->
-    <a class="pcard" href="/pontos/beira-mar-norte/"><strong>Beira-mar Norte</strong><span>Florianópolis · Água abrigada</span><em>Ver condição de agora</em></a>
-    <a class="pcard" href="/pontos/canal-da-barra-da-lagoa/"><strong>Canal da Barra da Lagoa</strong><span>Florianópolis · Água abrigada</span><em>Ver condição de agora</em></a>
-    <a class="pcard" href="/pontos/canasvieiras/"><strong>Canasvieiras</strong><span>Florianópolis · Água abrigada</span><em>Ver condição de agora</em></a>
-    <a class="pcard" href="/pontos/lagoa-da-conceicao/"><strong>Lagoa da Conceição</strong><span>Florianópolis · Água abrigada</span><em>Ver condição de agora</em></a>
-    <a class="pcard" href="/pontos/ponta-do-papagaio/"><strong>Ponta do Papagaio</strong><span>Palhoça · Praia</span><em>Ver condição de agora</em></a>
-    <a class="pcard" href="/pontos/praia-da-pinheira/"><strong>Praia da Pinheira</strong><span>Palhoça · Praia</span><em>Ver condição de agora</em></a>
-    <a class="pcard" href="/pontos/praia-de-fora/"><strong>Praia de Fora</strong><span>Palhoça · Água abrigada</span><em>Ver condição de agora</em></a>
-    <a class="pcard" href="/pontos/praia-do-sonho/"><strong>Praia do Sonho</strong><span>Palhoça · Praia e costão</span><em>Ver condição de agora</em></a>
-    <a class="pcard" href="/pontos/rio-cubatao/"><strong>Rio Cubatão</strong><span>Palhoça · Rio</span><em>Ver condição de agora</em></a>
-    <a class="pcard" href="/pontos/sambaqui/"><strong>Sambaqui</strong><span>Florianópolis · Água abrigada</span><em>Ver condição de agora</em></a>
-<!-- pontos:fim -->
+  <div class="mapa-wrap">
+    <div class="mapa-box"><svg class="mapa" viewBox="0 0 800 2012" role="img" aria-label="Imagem de satélite da Grande Florianópolis com os pontos de pesca do Maré Boa"><image href="/img/mapa-satelite.jpg" x="0" y="0" width="800" height="2012"/><g class="pin" style="animation-delay:0.00s"><g transform="translate(218 113) scale(1.15)"><circle class="pulse" cx="0" cy="0" r="18" style="animation-delay:0.0s"/><path d="M0 0 c-7 -12 -19 -21 -19 -35 a19 19 0 0 1 38 0 c0 14 -12 23 -19 35z" fill="#FF6B2C" stroke="#fff" stroke-width="4"/><circle cx="0" cy="-35" r="7" fill="#fff"/></g></g><g class="pin" style="animation-delay:0.05s"><g transform="translate(336 257) scale(1.15)"><circle class="pulse" cx="0" cy="0" r="18" style="animation-delay:0.3s"/><path d="M0 0 c-7 -12 -19 -21 -19 -35 a19 19 0 0 1 38 0 c0 14 -12 23 -19 35z" fill="#FF6B2C" stroke="#fff" stroke-width="4"/><circle cx="0" cy="-35" r="7" fill="#fff"/></g></g><g class="pin" style="animation-delay:0.10s"><g transform="translate(318 257) scale(1.15)"><circle class="pulse" cx="0" cy="0" r="18" style="animation-delay:0.6s"/><path d="M0 0 c-7 -12 -19 -21 -19 -35 a19 19 0 0 1 38 0 c0 14 -12 23 -19 35z" fill="#FF6B2C" stroke="#fff" stroke-width="4"/><circle cx="0" cy="-35" r="7" fill="#fff"/></g></g><g class="pin" style="animation-delay:0.15s"><g transform="translate(364 277) scale(1.15)"><circle class="pulse" cx="0" cy="0" r="18" style="animation-delay:0.9s"/><path d="M0 0 c-7 -12 -19 -21 -19 -35 a19 19 0 0 1 38 0 c0 14 -12 23 -19 35z" fill="#FF6B2C" stroke="#fff" stroke-width="4"/><circle cx="0" cy="-35" r="7" fill="#fff"/></g></g><g class="pin" style="animation-delay:0.20s"><g transform="translate(373 380) scale(1.15)"><circle class="pulse" cx="0" cy="0" r="18" style="animation-delay:1.2s"/><path d="M0 0 c-7 -12 -19 -21 -19 -35 a19 19 0 0 1 38 0 c0 14 -12 23 -19 35z" fill="#FF6B2C" stroke="#fff" stroke-width="4"/><circle cx="0" cy="-35" r="7" fill="#fff"/></g></g><g class="pin" style="animation-delay:0.25s"><g transform="translate(555 421) scale(1.15)"><circle class="pulse" cx="0" cy="0" r="18" style="animation-delay:1.5s"/><path d="M0 0 c-7 -12 -19 -21 -19 -35 a19 19 0 0 1 38 0 c0 14 -12 23 -19 35z" fill="#FF6B2C" stroke="#fff" stroke-width="4"/><circle cx="0" cy="-35" r="7" fill="#fff"/></g></g><g class="pin" style="animation-delay:0.30s"><g transform="translate(627 493) scale(1.15)"><circle class="pulse" cx="0" cy="0" r="18" style="animation-delay:1.8s"/><path d="M0 0 c-7 -12 -19 -21 -19 -35 a19 19 0 0 1 38 0 c0 14 -12 23 -19 35z" fill="#FF6B2C" stroke="#fff" stroke-width="4"/><circle cx="0" cy="-35" r="7" fill="#fff"/></g></g><g class="pin" style="animation-delay:0.35s"><g transform="translate(509 493) scale(1.15)"><circle class="pulse" cx="0" cy="0" r="18" style="animation-delay:2.1s"/><path d="M0 0 c-7 -12 -19 -21 -19 -35 a19 19 0 0 1 38 0 c0 14 -12 23 -19 35z" fill="#FF6B2C" stroke="#fff" stroke-width="4"/><circle cx="0" cy="-35" r="7" fill="#fff"/></g></g><g class="pin" style="animation-delay:0.40s"><g transform="translate(427 503) scale(1.15)"><circle class="pulse" cx="0" cy="0" r="18" style="animation-delay:0.0s"/><path d="M0 0 c-7 -12 -19 -21 -19 -35 a19 19 0 0 1 38 0 c0 14 -12 23 -19 35z" fill="#FF6B2C" stroke="#fff" stroke-width="4"/><circle cx="0" cy="-35" r="7" fill="#fff"/></g></g><g class="pin" style="animation-delay:0.45s"><g transform="translate(364 534) scale(1.15)"><circle class="pulse" cx="0" cy="0" r="18" style="animation-delay:0.3s"/><path d="M0 0 c-7 -12 -19 -21 -19 -35 a19 19 0 0 1 38 0 c0 14 -12 23 -19 35z" fill="#FF6B2C" stroke="#fff" stroke-width="4"/><circle cx="0" cy="-35" r="7" fill="#fff"/></g></g><g class="pin" style="animation-delay:0.50s"><g transform="translate(664 554) scale(1.15)"><circle class="pulse" cx="0" cy="0" r="18" style="animation-delay:0.6s"/><path d="M0 0 c-7 -12 -19 -21 -19 -35 a19 19 0 0 1 38 0 c0 14 -12 23 -19 35z" fill="#FF6B2C" stroke="#fff" stroke-width="4"/><circle cx="0" cy="-35" r="7" fill="#fff"/></g></g><g class="pin" style="animation-delay:0.55s"><g transform="translate(182 565) scale(1.15)"><circle class="pulse" cx="0" cy="0" r="18" style="animation-delay:0.9s"/><path d="M0 0 c-7 -12 -19 -21 -19 -35 a19 19 0 0 1 38 0 c0 14 -12 23 -19 35z" fill="#FF6B2C" stroke="#fff" stroke-width="4"/><circle cx="0" cy="-35" r="7" fill="#fff"/></g></g><g class="pin" style="animation-delay:0.60s"><g transform="translate(382 616) scale(1.15)"><circle class="pulse" cx="0" cy="0" r="18" style="animation-delay:1.2s"/><path d="M0 0 c-7 -12 -19 -21 -19 -35 a19 19 0 0 1 38 0 c0 14 -12 23 -19 35z" fill="#FF6B2C" stroke="#fff" stroke-width="4"/><circle cx="0" cy="-35" r="7" fill="#fff"/></g></g><g class="pin" style="animation-delay:0.65s"><g transform="translate(164 626) scale(1.15)"><circle class="pulse" cx="0" cy="0" r="18" style="animation-delay:1.5s"/><path d="M0 0 c-7 -12 -19 -21 -19 -35 a19 19 0 0 1 38 0 c0 14 -12 23 -19 35z" fill="#FF6B2C" stroke="#fff" stroke-width="4"/><circle cx="0" cy="-35" r="7" fill="#fff"/></g></g><g class="pin" style="animation-delay:0.70s"><g transform="translate(400 647) scale(1.15)"><circle class="pulse" cx="0" cy="0" r="18" style="animation-delay:1.8s"/><path d="M0 0 c-7 -12 -19 -21 -19 -35 a19 19 0 0 1 38 0 c0 14 -12 23 -19 35z" fill="#FF6B2C" stroke="#fff" stroke-width="4"/><circle cx="0" cy="-35" r="7" fill="#fff"/></g></g><g class="pin" style="animation-delay:0.75s"><g transform="translate(591 688) scale(1.15)"><circle class="pulse" cx="0" cy="0" r="18" style="animation-delay:2.1s"/><path d="M0 0 c-7 -12 -19 -21 -19 -35 a19 19 0 0 1 38 0 c0 14 -12 23 -19 35z" fill="#FF6B2C" stroke="#fff" stroke-width="4"/><circle cx="0" cy="-35" r="7" fill="#fff"/></g></g><g class="pin" style="animation-delay:0.80s"><g transform="translate(509 729) scale(1.15)"><circle class="pulse" cx="0" cy="0" r="18" style="animation-delay:0.0s"/><path d="M0 0 c-7 -12 -19 -21 -19 -35 a19 19 0 0 1 38 0 c0 14 -12 23 -19 35z" fill="#FF6B2C" stroke="#fff" stroke-width="4"/><circle cx="0" cy="-35" r="7" fill="#fff"/></g></g><g class="pin" style="animation-delay:0.85s"><g transform="translate(527 780) scale(1.15)"><circle class="pulse" cx="0" cy="0" r="18" style="animation-delay:0.3s"/><path d="M0 0 c-7 -12 -19 -21 -19 -35 a19 19 0 0 1 38 0 c0 14 -12 23 -19 35z" fill="#FF6B2C" stroke="#fff" stroke-width="4"/><circle cx="0" cy="-35" r="7" fill="#fff"/></g></g><g class="pin" style="animation-delay:0.90s"><g transform="translate(573 780) scale(1.15)"><circle class="pulse" cx="0" cy="0" r="18" style="animation-delay:0.6s"/><path d="M0 0 c-7 -12 -19 -21 -19 -35 a19 19 0 0 1 38 0 c0 14 -12 23 -19 35z" fill="#FF6B2C" stroke="#fff" stroke-width="4"/><circle cx="0" cy="-35" r="7" fill="#fff"/></g></g><g class="pin" style="animation-delay:0.95s"><g transform="translate(573 790) scale(1.15)"><circle class="pulse" cx="0" cy="0" r="18" style="animation-delay:0.9s"/><path d="M0 0 c-7 -12 -19 -21 -19 -35 a19 19 0 0 1 38 0 c0 14 -12 23 -19 35z" fill="#FF6B2C" stroke="#fff" stroke-width="4"/><circle cx="0" cy="-35" r="7" fill="#fff"/></g></g><g class="pin" style="animation-delay:1.00s"><g transform="translate(391 801) scale(1.15)"><circle class="pulse" cx="0" cy="0" r="18" style="animation-delay:1.2s"/><path d="M0 0 c-7 -12 -19 -21 -19 -35 a19 19 0 0 1 38 0 c0 14 -12 23 -19 35z" fill="#FF6B2C" stroke="#fff" stroke-width="4"/><circle cx="0" cy="-35" r="7" fill="#fff"/></g></g><g class="pin" style="animation-delay:1.05s"><g transform="translate(191 985) scale(1.15)"><circle class="pulse" cx="0" cy="0" r="18" style="animation-delay:1.5s"/><path d="M0 0 c-7 -12 -19 -21 -19 -35 a19 19 0 0 1 38 0 c0 14 -12 23 -19 35z" fill="#FF6B2C" stroke="#fff" stroke-width="4"/><circle cx="0" cy="-35" r="7" fill="#fff"/></g></g><g class="pin" style="animation-delay:1.10s"><g transform="translate(473 1016) scale(1.15)"><circle class="pulse" cx="0" cy="0" r="18" style="animation-delay:1.8s"/><path d="M0 0 c-7 -12 -19 -21 -19 -35 a19 19 0 0 1 38 0 c0 14 -12 23 -19 35z" fill="#FF6B2C" stroke="#fff" stroke-width="4"/><circle cx="0" cy="-35" r="7" fill="#fff"/></g></g><g class="pin" style="animation-delay:1.15s"><g transform="translate(164 1037) scale(1.15)"><circle class="pulse" cx="0" cy="0" r="18" style="animation-delay:2.1s"/><path d="M0 0 c-7 -12 -19 -21 -19 -35 a19 19 0 0 1 38 0 c0 14 -12 23 -19 35z" fill="#FF6B2C" stroke="#fff" stroke-width="4"/><circle cx="0" cy="-35" r="7" fill="#fff"/></g></g><g class="pin" style="animation-delay:1.20s"><g transform="translate(327 1068) scale(1.15)"><circle class="pulse" cx="0" cy="0" r="18" style="animation-delay:0.0s"/><path d="M0 0 c-7 -12 -19 -21 -19 -35 a19 19 0 0 1 38 0 c0 14 -12 23 -19 35z" fill="#FF6B2C" stroke="#fff" stroke-width="4"/><circle cx="0" cy="-35" r="7" fill="#fff"/></g></g><g class="pin" style="animation-delay:1.25s"><g transform="translate(427 1068) scale(1.15)"><circle class="pulse" cx="0" cy="0" r="18" style="animation-delay:0.3s"/><path d="M0 0 c-7 -12 -19 -21 -19 -35 a19 19 0 0 1 38 0 c0 14 -12 23 -19 35z" fill="#FF6B2C" stroke="#fff" stroke-width="4"/><circle cx="0" cy="-35" r="7" fill="#fff"/></g></g><g class="pin" style="animation-delay:1.30s"><g transform="translate(418 1119) scale(1.15)"><circle class="pulse" cx="0" cy="0" r="18" style="animation-delay:0.6s"/><path d="M0 0 c-7 -12 -19 -21 -19 -35 a19 19 0 0 1 38 0 c0 14 -12 23 -19 35z" fill="#FF6B2C" stroke="#fff" stroke-width="4"/><circle cx="0" cy="-35" r="7" fill="#fff"/></g></g><g class="pin" style="animation-delay:1.35s"><g transform="translate(218 1160) scale(1.15)"><circle class="pulse" cx="0" cy="0" r="18" style="animation-delay:0.9s"/><path d="M0 0 c-7 -12 -19 -21 -19 -35 a19 19 0 0 1 38 0 c0 14 -12 23 -19 35z" fill="#FF6B2C" stroke="#fff" stroke-width="4"/><circle cx="0" cy="-35" r="7" fill="#fff"/></g></g><g class="pin" style="animation-delay:1.40s"><g transform="translate(455 1191) scale(1.15)"><circle class="pulse" cx="0" cy="0" r="18" style="animation-delay:1.2s"/><path d="M0 0 c-7 -12 -19 -21 -19 -35 a19 19 0 0 1 38 0 c0 14 -12 23 -19 35z" fill="#FF6B2C" stroke="#fff" stroke-width="4"/><circle cx="0" cy="-35" r="7" fill="#fff"/></g></g><g class="pin" style="animation-delay:1.45s"><g transform="translate(191 1201) scale(1.15)"><circle class="pulse" cx="0" cy="0" r="18" style="animation-delay:1.5s"/><path d="M0 0 c-7 -12 -19 -21 -19 -35 a19 19 0 0 1 38 0 c0 14 -12 23 -19 35z" fill="#FF6B2C" stroke="#fff" stroke-width="4"/><circle cx="0" cy="-35" r="7" fill="#fff"/></g></g><g class="pin" style="animation-delay:1.50s"><g transform="translate(427 1211) scale(1.15)"><circle class="pulse" cx="0" cy="0" r="18" style="animation-delay:1.8s"/><path d="M0 0 c-7 -12 -19 -21 -19 -35 a19 19 0 0 1 38 0 c0 14 -12 23 -19 35z" fill="#FF6B2C" stroke="#fff" stroke-width="4"/><circle cx="0" cy="-35" r="7" fill="#fff"/></g></g><g class="pin" style="animation-delay:1.55s"><g transform="translate(282 1324) scale(1.15)"><circle class="pulse" cx="0" cy="0" r="18" style="animation-delay:2.1s"/><path d="M0 0 c-7 -12 -19 -21 -19 -35 a19 19 0 0 1 38 0 c0 14 -12 23 -19 35z" fill="#FF6B2C" stroke="#fff" stroke-width="4"/><circle cx="0" cy="-35" r="7" fill="#fff"/></g></g><g class="pin" style="animation-delay:1.60s"><g transform="translate(300 1355) scale(1.15)"><circle class="pulse" cx="0" cy="0" r="18" style="animation-delay:0.0s"/><path d="M0 0 c-7 -12 -19 -21 -19 -35 a19 19 0 0 1 38 0 c0 14 -12 23 -19 35z" fill="#FF6B2C" stroke="#fff" stroke-width="4"/><circle cx="0" cy="-35" r="7" fill="#fff"/></g></g><g class="pin" style="animation-delay:1.65s"><g transform="translate(255 1386) scale(1.15)"><circle class="pulse" cx="0" cy="0" r="18" style="animation-delay:0.3s"/><path d="M0 0 c-7 -12 -19 -21 -19 -35 a19 19 0 0 1 38 0 c0 14 -12 23 -19 35z" fill="#FF6B2C" stroke="#fff" stroke-width="4"/><circle cx="0" cy="-35" r="7" fill="#fff"/></g></g><g class="pin" style="animation-delay:1.70s"><g transform="translate(282 1427) scale(1.15)"><circle class="pulse" cx="0" cy="0" r="18" style="animation-delay:0.6s"/><path d="M0 0 c-7 -12 -19 -21 -19 -35 a19 19 0 0 1 38 0 c0 14 -12 23 -19 35z" fill="#FF6B2C" stroke="#fff" stroke-width="4"/><circle cx="0" cy="-35" r="7" fill="#fff"/></g></g><g class="pin" style="animation-delay:1.75s"><g transform="translate(273 1458) scale(1.15)"><circle class="pulse" cx="0" cy="0" r="18" style="animation-delay:0.9s"/><path d="M0 0 c-7 -12 -19 -21 -19 -35 a19 19 0 0 1 38 0 c0 14 -12 23 -19 35z" fill="#FF6B2C" stroke="#fff" stroke-width="4"/><circle cx="0" cy="-35" r="7" fill="#fff"/></g></g><g class="pin" style="animation-delay:1.80s"><g transform="translate(209 1571) scale(1.15)"><circle class="pulse" cx="0" cy="0" r="18" style="animation-delay:1.2s"/><path d="M0 0 c-7 -12 -19 -21 -19 -35 a19 19 0 0 1 38 0 c0 14 -12 23 -19 35z" fill="#FF6B2C" stroke="#fff" stroke-width="4"/><circle cx="0" cy="-35" r="7" fill="#fff"/></g></g><g class="pin" style="animation-delay:1.85s"><g transform="translate(200 1827) scale(1.15)"><circle class="pulse" cx="0" cy="0" r="18" style="animation-delay:1.5s"/><path d="M0 0 c-7 -12 -19 -21 -19 -35 a19 19 0 0 1 38 0 c0 14 -12 23 -19 35z" fill="#FF6B2C" stroke="#fff" stroke-width="4"/><circle cx="0" cy="-35" r="7" fill="#fff"/></g></g><g class="pin" style="animation-delay:1.90s"><g transform="translate(182 1930) scale(1.15)"><circle class="pulse" cx="0" cy="0" r="18" style="animation-delay:1.8s"/><path d="M0 0 c-7 -12 -19 -21 -19 -35 a19 19 0 0 1 38 0 c0 14 -12 23 -19 35z" fill="#FF6B2C" stroke="#fff" stroke-width="4"/><circle cx="0" cy="-35" r="7" fill="#fff"/></g></g></svg>
+    <p class="mapa-cred">Imagem: contém dados modificados do Copernicus Sentinel (2026)</p></div>
+    <div class="mapa-txt">
+      <h2>Veja os melhores pontos perto de você</h2>
+    </div>
   </div>
-  <p><a href="/pontos/">Ver todos os pontos</a></p>
 </section>
 
 <section class="band section-band" id="baixar" style="margin-top:56px"><span id="testar"></span><div class="wrap testar">
   <div>
     <h2>Baixe o Maré Boa</h2>
-    <p>O app já está na Google Play, de graça e sem anúncios.</p>
+    <p>O app já está na Play Store.</p>
     <div class="btns">
-      <a class="btn btn-accent" href="https://play.google.com/store/apps/details?id=io.github.geaninesilva.mare_boa">Baixar na Google Play</a>
+      <a class="btn btn-accent" href="https://play.google.com/store/apps/details?id=io.github.geaninesilva.mare_boa">Baixar na Play Store</a>
     </div>
     <p class="note">Dúvidas ou sugestões? Escreva para mareboa.app@gmail.com.</p>
   </div>
   <ol class="steps">
-    <li><b>Abra na Play Store</b><span>Toque em “Baixar na Google Play” no celular Android.</span></li>
+    <li><b>Abra na Play Store</b><span>Toque em “Baixar na Play Store” no celular Android.</span></li>
     <li><b>Instale</b><span>Toque em “Instalar”, como qualquer outro app.</span></li>
-    <li><b>Crie sua conta grátis</b><span>Com a conta você vê todos os pontos e guarda seus troféus.</span></li>
+    <li><b>Crie sua conta</b><span>Com a conta você vê todos os pontos e guarda seus troféus.</span></li>
   </ol>
 </div></section>
 
 <footer><div class="wrap">
   <div><strong>MARÉ BOA</strong><p>App de pesca da Grande Florianópolis. © 2026 Maré Boa · Grande Florianópolis, SC.</p></div>
-  <div><a href="/pontos/">Pontos de pesca</a><a href="/baixar/">Baixar o app</a></div>
-  <div><a href="privacidade/">Política de privacidade</a><a href="mailto:mareboa.app@gmail.com">mareboa.app@gmail.com</a></div>
+  <div><a href="/pontos/">Pontos de pesca</a><a href="/baixar/">Baixar o app</a><a href="/parceria/">Seja parceiro</a></div>
+  <div><a href="privacidade/">Política de privacidade</a><a href="mailto:mareboa.app@gmail.com">mareboa.app@gmail.com</a><a href="mailto:parceria@mareboa.app.br">parceria@mareboa.app.br</a></div>
 </div></footer>
 
 </body>

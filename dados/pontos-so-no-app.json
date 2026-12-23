@@ -1,0 +1,37 @@
+[
+  {
+    "pagina": "praia-de-fora",
+    "nome": "Praia de Fora",
+    "cidade": "Palhoça"
+  },
+  {
+    "pagina": "rio-cubatao",
+    "nome": "Rio Cubatão",
+    "cidade": "Palhoça"
+  },
+  {
+    "pagina": "canal-da-barra-da-lagoa",
+    "nome": "Canal da Barra da Lagoa",
+    "cidade": "Florianópolis"
+  },
+  {
+    "pagina": "sambaqui",
+    "nome": "Sambaqui",
+    "cidade": "Florianópolis"
+  },
+  {
+    "pagina": "praia-da-pinheira",
+    "nome": "Praia da Pinheira",
+    "cidade": "Palhoça"
+  },
+  {
+    "pagina": "canasvieiras",
+    "nome": "Canasvieiras",
+    "cidade": "Florianópolis"
+  },
+  {
+    "pagina": "lagoa-da-conceicao",
+    "nome": "Lagoa da Conceição",
+    "cidade": "Florianópolis"
+  }
+]
