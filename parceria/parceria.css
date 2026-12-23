@@ -64,3 +64,13 @@
 .proxima small { display: block; font-family: var(--title); font-size: 18px; text-transform: uppercase; letter-spacing: .05em; color: var(--accent); font-weight: 700; }
 .proxima b { display: block; font-family: var(--title); font-size: clamp(30px, 4vw, 44px); line-height: 1.05; text-transform: uppercase; color: var(--primary-dark); }
 .proxima span { color: var(--soft); font-size: 17px; }
+.assina { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 48px; width: 100%; }
+.assina dt { font-family: var(--title); font-size: 16px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #8FE3F0; margin-bottom: 6px; }
+.assina dd { margin: 0; font-size: 20px; }
+.assina dd span { opacity: .8; }
+.assina a { color: #fff; font-weight: 700; text-decoration: none; overflow-wrap: anywhere; }
+.assina a:hover { text-decoration: underline; }
+.redes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; }
+.redes a { display: inline-flex; align-items: center; gap: 8px; }
+.redes svg { width: 22px; height: 22px; }
+@media (max-width: 700px) { .assina { grid-template-columns: minmax(0, 1fr); } }
