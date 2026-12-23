@@ -75,7 +75,7 @@ def chamada_app(nome):
       <li>Seus pontos favoritos e sua Sala de Troféus</li>
     </ul>
     <a class="btn btn-accent" href="/baixar/">Baixar o app</a>
-    <small>Gratuito, sem anúncios, para Android.</small>
+    <small>Para Android, na Play Store.</small>
   </section>"""
 
 
