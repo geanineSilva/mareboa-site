@@ -43,3 +43,6 @@
 
 .p-contato p { max-width: 38rem; }
 .p-contato .email { font-family: var(--title); font-size: clamp(26px, 4vw, 36px); font-weight: 700; opacity: 1; margin-top: 12px; overflow-wrap: anywhere; }
+.nums b small { display: block; font-size: 22px; line-height: 1.1; text-transform: uppercase; letter-spacing: .04em; color: var(--primary); }
+.nums li { display: flex; flex-direction: column; justify-content: flex-end; }
+@media (max-width: 560px) { .nums b { font-size: 38px; } .nums b small { font-size: 17px; } .nums li { padding: 16px; } }
