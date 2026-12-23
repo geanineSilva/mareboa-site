@@ -16,7 +16,7 @@
 .nums span { display: block; margin-top: 6px; color: var(--primary-dark); font-weight: 500; }
 @media (max-width: 900px) { .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-.publico { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.publico { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
 .publico div { background: var(--surface-soft); border-radius: 16px; padding: 18px 20px; }
 .publico b { display: block; color: var(--primary-dark); }
 .publico span { color: var(--soft); font-size: 15px; }
