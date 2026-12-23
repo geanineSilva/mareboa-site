@@ -36,7 +36,7 @@
 .home-hero .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 .home-hero .btn-ghost { border: 2px solid rgba(255,255,255,.6); color: #fff; }
 .home-hero .facts-line { margin-top: 14px; font-size: 15px; opacity: .85; }
-@media (max-width: 860px) { .home-hero .wrap { grid-template-columns: minmax(0, 1fr); padding-top: 30px; padding-bottom: 36px; } .home-hero .phone { width: min(170px, 50%); } .home-hero .wrap > div:first-child { text-align: center; } .hero-logo { margin-bottom: 26px; } }
+@media (max-width: 860px) { .home-hero .wrap { grid-template-columns: minmax(0, 1fr); padding-top: 30px; padding-bottom: 36px; } .home-hero .phone { width: min(170px, 50%); } .home-hero .wrap > div:first-child { text-align: center; } .hero h1.hero-logo { margin-bottom: 26px; } }
 .section { padding-top: 56px; padding-bottom: 8px; }
 .section > h2 { font-size: clamp(30px, 4vw, 40px); }
 .lead { color: var(--soft); font-size: 18px; max-width: 44rem; margin: -4px 0 24px; }
@@ -77,13 +77,7 @@
 .more p { margin: 0; max-width: 46rem; }
 .hero h1.hero-logo { font-size: clamp(72px, 21vw, 150px); line-height: .9; letter-spacing: .02em; margin: 0; white-space: nowrap; text-shadow: 0 6px 30px rgba(0,0,0,.35); }
 .home-hero .phone { width: min(230px, 100%); }
-.banner-home { background: #061827; }
-.banner { position: relative; overflow: hidden; height: clamp(420px, 44vw, 560px); color: #fff; }
-.banner-arte { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.banner-in { position: relative; height: 100%; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding-bottom: 44px; }
-.banner .hero-logo { font-family: var(--title); font-weight: 700; font-size: clamp(64px, 11vw, 150px); line-height: .9; letter-spacing: .02em; margin: 0; white-space: nowrap; text-shadow: 0 6px 28px rgba(0,0,0,.45); }
-.banner .phone { align-self: center; width: min(210px, 22vw); flex: none; }
-@media (max-width: 860px) { .banner { height: 440px; } .banner-in { justify-content: center; padding-bottom: 34px; } .banner .phone { display: none; } .banner .hero-logo { font-size: clamp(64px, 19vw, 110px); } }
+@media (max-width: 860px) { .home-hero .phone { width: min(170px, 50%); } }
 .app-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 24px; background: #E4F1F7; box-shadow: 0 1px 2px rgba(6,24,39,.06), 0 8px 24px rgba(6,24,39,.07); }
 .home-nums { padding-top: 36px; }
 .parceiro-cta { background: #FFE7DB; }
@@ -127,37 +121,11 @@
   <a class="btn btn-accent bar-cta" href="/baixar/">Baixar o app</a>
 </div></header>
 
-<section class="banner-home"><div class="banner">
-  <svg class="banner-arte" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="fundo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B8FB0"/><stop offset=".45" stop-color="#0F6789"/><stop offset="1" stop-color="#061827"/></linearGradient>
-      <linearGradient id="raio" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-      <linearGradient id="peixe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A4C"/><stop offset="1" stop-color="#E8531A"/></linearGradient>
-    </defs>
-    <image href="/img/hero.jpg" x="-60" y="-10" width="1320" height="290" preserveAspectRatio="xMidYMid slice"/>
-    <path d="M0 262 C 120 246 220 278 340 262 S 560 246 680 262 S 900 278 1020 262 S 1140 250 1200 258 V520 H0Z" fill="url(#fundo)"/>
-    <path d="M0 262 C 120 246 220 278 340 262 S 560 246 680 262 S 900 278 1020 262 S 1140 250 1200 258" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="5"/>
-    <g fill="url(#raio)"><path d="M180 266 L260 266 L150 520 L40 520Z"/><path d="M420 266 L470 266 L430 520 L330 520Z"/><path d="M980 266 L1060 266 L1140 520 L1010 520Z"/></g>
-    <g><circle cx="703" cy="338" r="6" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><circle cx="138" cy="318" r="8" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"/><circle cx="788" cy="449" r="3" fill="none" stroke="#fff" stroke-opacity=".54" stroke-width="2"/><circle cx="1079" cy="354" r="3" fill="none" stroke="#fff" stroke-opacity=".27" stroke-width="2"/><circle cx="928" cy="407" r="3" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="2"/><circle cx="225" cy="441" r="6" fill="none" stroke="#fff" stroke-opacity=".26" stroke-width="2"/><circle cx="293" cy="357" r="10" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2"/><circle cx="166" cy="447" r="8" fill="none" stroke="#fff" stroke-opacity=".37" stroke-width="2"/><circle cx="141" cy="356" r="3" fill="none" stroke="#fff" stroke-opacity=".42" stroke-width="2"/><circle cx="312" cy="374" r="6" fill="none" stroke="#fff" stroke-opacity=".29" stroke-width="2"/><circle cx="1147" cy="330" r="8" fill="none" stroke="#fff" stroke-opacity=".34" stroke-width="2"/><circle cx="410" cy="326" r="8" fill="none" stroke="#fff" stroke-opacity=".43" stroke-width="2"/><circle cx="424" cy="395" r="3" fill="none" stroke="#fff" stroke-opacity=".42" stroke-width="2"/><circle cx="168" cy="444" r="3" fill="none" stroke="#fff" stroke-opacity=".44" stroke-width="2"/><circle cx="461" cy="427" r="10" fill="none" stroke="#fff" stroke-opacity=".42" stroke-width="2"/><circle cx="915" cy="498" r="5" fill="none" stroke="#fff" stroke-opacity=".39" stroke-width="2"/><circle cx="968" cy="392" r="5" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="2"/><circle cx="408" cy="478" r="4" fill="none" stroke="#fff" stroke-opacity=".27" stroke-width="2"/><circle cx="654" cy="434" r="6" fill="none" stroke="#fff" stroke-opacity=".53" stroke-width="2"/><circle cx="743" cy="486" r="6" fill="none" stroke="#fff" stroke-opacity=".34" stroke-width="2"/><circle cx="189" cy="330" r="8" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="2"/><circle cx="377" cy="493" r="5" fill="none" stroke="#fff" stroke-opacity=".29" stroke-width="2"/><circle cx="1041" cy="407" r="3" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/><circle cx="198" cy="495" r="8" fill="none" stroke="#fff" stroke-opacity=".43" stroke-width="2"/><circle cx="682" cy="387" r="10" fill="none" stroke="#fff" stroke-opacity=".36" stroke-width="2"/><circle cx="1057" cy="448" r="6" fill="none" stroke="#fff" stroke-opacity=".27" stroke-width="2"/><circle cx="231" cy="369" r="6" fill="none" stroke="#fff" stroke-opacity=".47" stroke-width="2"/><circle cx="173" cy="315" r="10" fill="none" stroke="#fff" stroke-opacity=".47" stroke-width="2"/><circle cx="674" cy="465" r="8" fill="none" stroke="#fff" stroke-opacity=".46" stroke-width="2"/><circle cx="952" cy="372" r="10" fill="none" stroke="#fff" stroke-opacity=".37" stroke-width="2"/><circle cx="750" cy="305" r="6" fill="none" stroke="#fff" stroke-opacity=".36" stroke-width="2"/><circle cx="384" cy="456" r="3" fill="none" stroke="#fff" stroke-opacity=".40" stroke-width="2"/><circle cx="160" cy="355" r="5" fill="none" stroke="#fff" stroke-opacity=".29" stroke-width="2"/><circle cx="547" cy="401" r="6" fill="none" stroke="#fff" stroke-opacity=".54" stroke-width="2"/></g>
-    <g transform="translate(610 200) rotate(-24)">
-      <path d="M-150 18 C -120 70 -60 92 -10 80" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="6" stroke-linecap="round"/>
-      <path d="M118 0 L196 -58 C 186 -20 186 20 196 58 Z" fill="url(#peixe)" stroke="#061827" stroke-width="6" stroke-linejoin="round"/>
-      <path d="M-10 -64 C 20 -104 70 -100 84 -66 Z" fill="#E8531A" stroke="#061827" stroke-width="6" stroke-linejoin="round"/>
-      <ellipse cx="0" cy="0" rx="132" ry="70" fill="url(#peixe)" stroke="#061827" stroke-width="7"/>
-      <path d="M-62 -40 C -40 -14 -40 14 -62 40" fill="none" stroke="#061827" stroke-width="6" stroke-linecap="round"/>
-      <path d="M-110 26 Q -96 34 -82 26" fill="none" stroke="#061827" stroke-width="5" stroke-linecap="round"/>
-      <circle cx="-88" cy="-16" r="15" fill="#fff" stroke="#061827" stroke-width="5"/><circle cx="-92" cy="-16" r="6" fill="#061827"/>
-      <path d="M10 30 C 30 50 60 52 74 40" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/>
-    </g>
-    <g transform="translate(-180 0)"><g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".9">
-      <path d="M600 262 C 620 230 640 222 660 236"/><path d="M630 262 C 650 210 690 200 712 222"/><path d="M880 262 C 900 236 924 232 940 246"/>
-    </g>
-    <g><circle cx="894" cy="160" r="4" fill="#fff" opacity=".9"/><circle cx="845" cy="220" r="5" fill="#fff" opacity=".7"/><circle cx="860" cy="220" r="5" fill="#fff" opacity=".9"/><circle cx="823" cy="237" r="7" fill="#fff" opacity=".7"/><circle cx="717" cy="160" r="4" fill="#fff" opacity=".7"/><circle cx="758" cy="234" r="4" fill="#fff" opacity=".6"/><circle cx="888" cy="225" r="4" fill="#fff" opacity=".8"/><circle cx="784" cy="150" r="4" fill="#fff" opacity=".9"/><circle cx="829" cy="228" r="5" fill="#fff" opacity=".7"/><circle cx="667" cy="208" r="7" fill="#fff" opacity=".9"/><circle cx="844" cy="200" r="3" fill="#fff" opacity=".9"/><circle cx="845" cy="157" r="4" fill="#fff" opacity=".6"/><circle cx="746" cy="206" r="4" fill="#fff" opacity=".6"/><circle cx="814" cy="226" r="3" fill="#fff" opacity=".6"/><circle cx="640" cy="222" r="4" fill="#fff" opacity=".6"/><circle cx="826" cy="228" r="3" fill="#fff" opacity=".6"/></g></g>
-  </svg>
-  <div class="wrap banner-in">
+<section class="hero home-hero"><div class="wrap">
+  <div>
     <h1 class="hero-logo" aria-label="Maré Boa">MAR<svg class="e-onda" viewBox="0 0 18 22" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><path d="M8.5 -2.5 12 -6"/><path d="M1.5 3c2.6-2.2 5-.1 7.5 0s4.9-2.2 7.5 0M1.5 11c2.6-2.2 5-.1 7.5 0s4.9-2.2 7.5 0M1.5 19c2.6-2.2 5-.1 7.5 0s4.9-2.2 7.5 0"/></svg><span class="logo-boa">BOA</span></h1>
-    <div class="phone"><img src="img/1-inicio.webp" alt="Tela inicial do app Maré Boa" width="540" height="960"></div>
   </div>
+  <div class="phone"><img src="img/1-inicio.webp" alt="Tela inicial do app Maré Boa" width="540" height="960"></div>
 </div></section>
 
 <section class="wrap section" id="parceria" style="padding-top:28px">
