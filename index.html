@@ -75,6 +75,7 @@
 @media (max-width: 560px) { .safe { grid-template-columns: minmax(0, 1fr); } }
 .more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 20px; padding: 20px 24px; border-radius: 16px; background: var(--surface-soft); }
 .more p { margin: 0; max-width: 46rem; }
+.hero-logo { font-size: clamp(72px, 11vw, 150px); line-height: .95; letter-spacing: .02em; margin: 0 0 28px; white-space: nowrap; }
 .app-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 24px; background: #E4F1F7; box-shadow: 0 1px 2px rgba(6,24,39,.06), 0 8px 24px rgba(6,24,39,.07); }
 .home-nums { padding-top: 36px; }
 .parceiro-cta { background: #FFE7DB; }
@@ -120,14 +121,10 @@
 
 <section class="hero home-hero"><div class="wrap">
   <div>
-    <div class="where">App de pesca da Grande Florianópolis</div>
-    <h1>Qual é a boa de hoje?</h1>
-    <p>Maré, vento e lua traduzidos pra você. O Maré Boa mostra se o dia tá bom pra pescar e qual a melhor hora de ir.</p>
+    <h1 class="hero-logo" aria-label="Maré Boa">MAR<svg class="e-onda" viewBox="0 0 18 22" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><path d="M8.5 -2.5 12 -6"/><path d="M1.5 3c2.6-2.2 5-.1 7.5 0s4.9-2.2 7.5 0M1.5 11c2.6-2.2 5-.1 7.5 0s4.9-2.2 7.5 0M1.5 19c2.6-2.2 5-.1 7.5 0s4.9-2.2 7.5 0"/></svg><span class="logo-boa">BOA</span></h1>
     <div class="btns">
       <a class="btn btn-accent" href="/baixar/">Baixar na Play Store</a>
-      <a class="btn btn-ghost" href="/pontos/">Ver os pontos</a>
     </div>
-    <p class="facts-line">Android, na Play Store</p>
   </div>
   <div class="phone"><img src="img/1-inicio.webp" alt="Tela inicial do app Maré Boa" width="540" height="960"></div>
 </div></section>
