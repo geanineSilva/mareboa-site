@@ -1,13 +1,16 @@
 """
 Gera as páginas abertas dos pontos de pesca do site mareboa.app.br.
 
-Entrada: dados/pontos-publicos.json (só os campos que podem ser públicos).
+Entrada: dados/pontos-publicos.json (só os pontos liberados no site, com os campos que podem ser públicos)
+         dados/pontos-so-no-app.json (pontos que ficam só no app: aqui só nome, cidade e endereço da página)
 Saída:   pontos/<pagina>/index.html, pontos/index.html, sitemap.xml, robots.txt
 
 Como usar (na pasta do site):
     python gerar_paginas.py
 
-Para adicionar ou tirar um ponto, edite dados/pontos-publicos.json e rode de novo.
+Para liberar ou esconder um ponto no site, mova ele entre os dois arquivos e rode de novo.
+Os pontos só do app continuam com o endereço antigo, mas a página só chama pra baixar o app
+(sem previsão, peixes ou mapa) e não entra no Google (noindex).
 """
 import html
 import json
@@ -42,7 +45,7 @@ def topo(titulo, descricao, url, extra_head=""):
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Roboto:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="/pontos/pontos.css?v=5">
+<link rel="stylesheet" href="/pontos/pontos.css?v=6">
 {extra_head}</head>
 <body>
 <header class="bar"><div class="wrap">
@@ -135,7 +138,7 @@ def pagina_ponto(p, todos, hoje):
       <ul class="others">
 {lista_outros}
       </ul>
-      <p><a href="/pontos/">Ver todos os pontos</a></p>
+      <p><a href="/pontos/">Ver os pontos do site</a> · <a href="/baixar/">Mais pontos no app</a></p>
     </section>
   </aside>
 </div>
@@ -144,6 +147,23 @@ def pagina_ponto(p, todos, hoje):
   MareBoa.mostrar(document.getElementById("condicao"), {p['lat']}, {p['lon']}, {json.dumps(p['tipo'])});
   MareBoa.peixesDoMes(document.getElementById("peixes"), {json.dumps(p['peixes'], ensure_ascii=False)});
 </script>
+""" + RODAPE
+
+
+def pagina_so_app(p):
+    url = f"{SITE}/pontos/{p['pagina']}/"
+    titulo = f"{p['nome']} ({p['cidade']}) no app Maré Boa"
+    descricao = f"A previsão de pesca de {p['nome']}, {p['cidade']}, fica no app Maré Boa."
+    return topo(titulo, descricao, url, '<meta name="robots" content="noindex">\n') + f"""<section class="hero"><div class="wrap">
+  <nav class="crumbs"><a href="/">Início</a> / <a href="/pontos/">Pontos de pesca</a> / {e(p['nome'])}</nav>
+  <div class="where">{e(p['cidade'])}</div>
+  <h1>{e(p['nome'])}</h1>
+  <p>A previsão desse ponto fica no app: a hora boa de hoje, o vento, a maré, a isca certa e o que tá saindo.</p>
+  <div class="pills"><a class="btn btn-accent" href="/baixar/">Baixar o app</a></div>
+</div></section>
+<main class="wrap" style="padding-top:36px;padding-bottom:40px">
+  <p><a href="/pontos/">Ver os pontos do site</a></p>
+</main>
 """ + RODAPE
 
 
@@ -173,14 +193,15 @@ def pagina_lista(todos):
   <nav class="crumbs"><a href="/">Início</a> / Pontos de pesca</nav>
   <div class="where">Grande Florianópolis</div>
   <h1>Pontos de pesca</h1>
-  <p>Escolha o ponto e veja como está pra pescar agora: vento, chuva, maré e o que costuma sair.</p>
+  <p>Veja como está pra pescar agora: vento, chuva, maré e o que costuma sair. Todos os pontos ficam no app.</p>
 </div></section>
 <main class="wrap" style="padding-top:36px;padding-bottom:20px">
-  <section class="melhores" id="melhores" hidden>
-    <h2>Onde tá boa agora</h2>
-    <div class="top3"></div>
-  </section>
 {chr(10).join(blocos)}
+  <section class="cidade">
+    <div class="cards">
+      <a class="pcard pcard-app" href="/baixar/"><strong>Mais pontos no app</strong><span>Praias, costões, rios e lagoas da Grande Florianópolis, com a hora boa de cada um.</span><em>Baixar o app</em></a>
+    </div>
+  </section>
   <p class="src">Nota do Maré Boa pelo vento, chuva, ondas, maré e horário. Dados: Open-Meteo. Não é previsão de captura.</p>
 </main>
 <section class="band"><div class="wrap">
@@ -189,7 +210,7 @@ def pagina_lista(todos):
 </div></section>
 <script src="/pontos/condicoes.js?v=4"></script>
 <script>
-  MareBoa.lista(document.getElementById("melhores"), {json.dumps(dados_js, ensure_ascii=False)});
+  MareBoa.lista(null, {json.dumps(dados_js, ensure_ascii=False)});
 </script>
 """ + RODAPE
 
@@ -203,6 +224,11 @@ def main():
         destino.mkdir(parents=True, exist_ok=True)
         (destino / "index.html").write_text(pagina_ponto(p, todos, hoje), encoding="utf-8")
     (pasta / "index.html").write_text(pagina_lista(todos), encoding="utf-8")
+    so_app = json.loads((RAIZ / "dados" / "pontos-so-no-app.json").read_text(encoding="utf-8"))
+    for p in so_app:
+        destino = pasta / p["pagina"]
+        destino.mkdir(parents=True, exist_ok=True)
+        (destino / "index.html").write_text(pagina_so_app(p), encoding="utf-8")
 
     # cartões dos pontos na página inicial, entre os marcadores
     home = RAIZ / "index.html"
@@ -213,6 +239,8 @@ def main():
             f'    <a class="pcard" href="/pontos/{p["pagina"]}/"><strong>{e(p["nome"])}</strong>'
             f'<span>{e(p["cidade"])} · {e(TIPO_TEXTO.get(p["tipo"], ""))}</span><em>Ver condição de agora</em></a>'
             for p in sorted(todos, key=lambda x: x["nome"]))
+        cards += ('\n    <a class="pcard pcard-app" href="/baixar/"><strong>Mais pontos no app</strong>'
+                  '<span>Praias, costões, rios e lagoas</span><em>Baixar o app</em></a>')
         antes, resto = h.split(ini, 1)
         depois = resto.split(fim, 1)[1]
         home.write_text(antes + ini + "\n" + cards + "\n" + fim + depois, encoding="utf-8")

@@ -148,3 +148,7 @@ footer p { margin: 0; }
   .agora b { width: 34px; height: 34px; font-size: 19px; }
   .agora span { font-size: 13px !important; }
 }
+.pcard-app { background: var(--primary-dark); }
+.pcard-app strong { color: #fff; }
+.pcard-app span { color: #C9D6DF; }
+.pcard-app em { color: var(--accent); font-style: normal; font-weight: 700; }
