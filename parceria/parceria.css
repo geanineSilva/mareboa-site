@@ -10,11 +10,11 @@
 .lead { color: var(--soft); font-size: 18px; max-width: 44rem; margin: -4px 0 24px; }
 .nota, .fonte { color: var(--soft); font-size: 14px; margin: 16px 0 0; max-width: 46rem; }
 
-.nums { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.nums { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .nums li { background: var(--surface); border-radius: 20px; padding: 22px; box-shadow: 0 1px 2px rgba(6,24,39,.06), 0 8px 24px rgba(6,24,39,.07); }
 .nums b { display: block; font-family: var(--title); font-size: clamp(44px, 5vw, 60px); line-height: 1; color: var(--accent); }
 .nums span { display: block; margin-top: 6px; color: var(--primary-dark); font-weight: 500; }
-@media (max-width: 900px) { .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .nums { grid-template-columns: minmax(0, 1fr); } }
 
 .publico { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
 .publico div { background: var(--surface-soft); border-radius: 16px; padding: 18px 20px; }
