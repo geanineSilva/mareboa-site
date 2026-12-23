@@ -55,3 +55,8 @@
 .pedem span { font-size: 14px; opacity: .8; }
 .pedem-q { margin: 4px 0 14px; padding: 12px 16px; border-left: 4px solid var(--accent); background: rgba(255,255,255,.07); border-radius: 0 12px 12px 0; font-size: 17px; }
 .pedem-q small { display: block; margin-top: 4px; font-size: 13px; opacity: .75; }
+.destaque { margin: 20px 0 0; background: var(--primary-dark); color: #fff; border-radius: 20px; padding: 26px 28px; }
+.destaque blockquote { margin: 0; font-family: var(--title); font-weight: 700; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.15; }
+.destaque blockquote::before { content: "“"; color: var(--accent); margin-right: 4px; }
+.destaque blockquote::after { content: "”"; color: var(--accent); margin-left: 2px; }
+.destaque figcaption { margin-top: 10px; font-size: 15px; opacity: .8; }
