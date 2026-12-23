@@ -53,3 +53,5 @@
 .pedem li { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 5px 14px; font-weight: 500; }
 .pedem li:last-child { background: var(--accent); border-color: var(--accent); }
 .pedem span { font-size: 14px; opacity: .8; }
+.pedem-q { margin: 4px 0 14px; padding: 12px 16px; border-left: 4px solid var(--accent); background: rgba(255,255,255,.07); border-radius: 0 12px 12px 0; font-size: 17px; }
+.pedem-q small { display: block; margin-top: 4px; font-size: 13px; opacity: .75; }
