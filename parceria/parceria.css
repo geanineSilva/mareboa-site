@@ -1,0 +1,45 @@
+/* Página de parceria (lojas, guias, marcas). Usa as cores de pontos/pontos.css */
+.p-hero .wrap { padding-top: 64px; padding-bottom: 64px; }
+.p-hero h1 { max-width: 14ch; }
+.hero .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.btn-ghost { border: 2px solid rgba(255,255,255,.6); color: #fff; }
+.facts-line { margin-top: 14px; font-size: 15px; opacity: .85; }
+
+.section { padding-top: 56px; padding-bottom: 8px; }
+.section > h2 { font-size: clamp(30px, 4vw, 40px); }
+.lead { color: var(--soft); font-size: 18px; max-width: 44rem; margin: -4px 0 24px; }
+.nota, .fonte { color: var(--soft); font-size: 14px; margin: 16px 0 0; max-width: 46rem; }
+
+.nums { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.nums li { background: var(--surface); border-radius: 20px; padding: 22px; box-shadow: 0 1px 2px rgba(6,24,39,.06), 0 8px 24px rgba(6,24,39,.07); }
+.nums b { display: block; font-family: var(--title); font-size: clamp(44px, 5vw, 60px); line-height: 1; color: var(--accent); }
+.nums span { display: block; margin-top: 6px; color: var(--primary-dark); font-weight: 500; }
+@media (max-width: 900px) { .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.publico { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.publico div { background: var(--surface-soft); border-radius: 16px; padding: 18px 20px; }
+.publico b { display: block; color: var(--primary-dark); }
+.publico span { color: var(--soft); font-size: 15px; }
+@media (max-width: 760px) { .publico { grid-template-columns: minmax(0, 1fr); } }
+
+.passos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.passos li { background: var(--surface); border-radius: 20px; padding: 24px; box-shadow: 0 1px 2px rgba(6,24,39,.06), 0 8px 24px rgba(6,24,39,.07); }
+.passos b { display: block; font-family: var(--title); font-size: 24px; line-height: 1.1; color: var(--primary-dark); text-transform: uppercase; margin-bottom: 6px; }
+.passos span { color: var(--soft); }
+.ico { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #DDF3F6; color: var(--primary); margin-bottom: 14px; }
+.ico svg { width: 24px; height: 24px; }
+@media (max-width: 860px) { .passos { grid-template-columns: minmax(0, 1fr); } }
+
+.quem { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.quem li { background: var(--surface); border: 2px solid var(--border); border-radius: 999px; padding: 8px 18px; font-weight: 500; color: var(--primary-dark); }
+
+.coments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.coment { margin: 0; background: var(--surface); border-radius: 20px; padding: 22px 22px 18px; box-shadow: 0 1px 2px rgba(6,24,39,.06), 0 8px 24px rgba(6,24,39,.07); display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+.coment blockquote { margin: 0; font-size: 17px; line-height: 1.5; color: var(--text); position: relative; padding-top: 26px; }
+.coment blockquote::before { content: "“"; position: absolute; top: -12px; left: -2px; font-family: Georgia, serif; font-size: 58px; line-height: 1; color: var(--accent); }
+.coment figcaption { font-size: 14px; color: var(--soft); font-weight: 500; }
+@media (max-width: 900px) { .coments { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .coments { grid-template-columns: minmax(0, 1fr); } }
+
+.p-contato p { max-width: 38rem; }
+.p-contato .email { font-family: var(--title); font-size: clamp(26px, 4vw, 36px); font-weight: 700; opacity: 1; margin-top: 12px; overflow-wrap: anywhere; }
