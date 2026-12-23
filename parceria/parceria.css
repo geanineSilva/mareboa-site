@@ -33,7 +33,7 @@
 .quem { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .quem li { background: var(--surface); border: 2px solid var(--border); border-radius: 999px; padding: 8px 18px; font-weight: 500; color: var(--primary-dark); }
 
-.coments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.coments { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
 .coment { margin: 0; background: var(--surface); border-radius: 20px; padding: 22px 22px 18px; box-shadow: 0 1px 2px rgba(6,24,39,.06), 0 8px 24px rgba(6,24,39,.07); display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
 .coment blockquote { margin: 0; font-size: 17px; line-height: 1.5; color: var(--text); position: relative; padding-top: 26px; }
 .coment blockquote::before { content: "“"; position: absolute; top: -12px; left: -2px; font-family: Georgia, serif; font-size: 58px; line-height: 1; color: var(--accent); }
@@ -46,3 +46,10 @@
 .nums b small { display: block; font-size: 22px; line-height: 1.1; text-transform: uppercase; letter-spacing: .04em; color: var(--primary); }
 .nums li { display: flex; flex-direction: column; justify-content: flex-end; }
 @media (max-width: 560px) { .nums b { font-size: 38px; } .nums b small { font-size: 17px; } .nums li { padding: 16px; } }
+
+.pedem { margin-top: 20px; background: var(--primary-dark); color: #fff; border-radius: 20px; padding: 22px 24px; }
+.pedem b { display: block; font-family: var(--title); font-size: 26px; text-transform: uppercase; line-height: 1.1; }
+.pedem ul { list-style: none; margin: 12px 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.pedem li { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 5px 14px; font-weight: 500; }
+.pedem li:last-child { background: var(--accent); border-color: var(--accent); }
+.pedem span { font-size: 14px; opacity: .8; }
