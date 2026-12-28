@@ -58,7 +58,7 @@ def topo(titulo, descricao, url, extra_head=""):
 
 RODAPE = """<footer><div class="wrap">
   <div><strong>MARÉ BOA</strong><p>App de pesca da Grande Florianópolis. Feito em Floripa, por quem pesca, para quem pesca.</p></div>
-  <div><a href="/pontos/">Pontos de pesca</a><a href="/baixar/">Baixar o app</a><a href="/parceria/">Seja parceiro</a></div>
+  <div><a href="/pontos/">Pontos de pesca</a><a href="/baixar/">Baixar o app</a><a href="/parceria/">Seja parceiro</a><a href="/defeso/">Defeso</a></div>
   <div><a href="/privacidade/">Privacidade</a><a href="mailto:mareboa.app@gmail.com">mareboa.app@gmail.com</a></div>
 </div></footer>
 </body>
@@ -246,7 +246,7 @@ def main():
         depois = resto.split(fim, 1)[1]
         home.write_text(antes + ini + "\n" + cards + "\n" + fim + depois, encoding="utf-8")
 
-    urls = [f"{SITE}/", f"{SITE}/pontos/", f"{SITE}/parceria/"] + [f"{SITE}/pontos/{p['pagina']}/" for p in todos]
+    urls = [f"{SITE}/", f"{SITE}/pontos/", f"{SITE}/parceria/", f"{SITE}/defeso/"] + [f"{SITE}/pontos/{p['pagina']}/" for p in todos]
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sitemap += [f"  <url><loc>{u}</loc><lastmod>{hoje.isoformat()}</lastmod></url>" for u in urls]
