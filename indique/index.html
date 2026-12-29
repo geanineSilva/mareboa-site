@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indique uma loja e ganhe R$ 100 · Maré Boa</title>
+<meta name="description" content="Indique sua loja de pesca preferida. Se ela fechar parceria com o Maré Boa, você ganha um vale-compras de R$ 100 lá.">
+<link rel="canonical" href="https://mareboa.app.br/indique/">
+<meta name="theme-color" content="#061827">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ganhe R$ 100 na sua loja preferida">
+<meta property="og:description" content="Indique uma loja de pesca. Se ela fechar parceria com o Maré Boa, o vale-compras é seu.">
+<meta property="og:image" content="https://mareboa.app.br/img/destaque.jpg">
+<meta property="og:url" content="https://mareboa.app.br/indique/">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Roboto:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/pontos/pontos.css?v=9">
+<link rel="stylesheet" href="/parceria/parceria.css?v=8">
+<style>
+.i-hero .wrap { padding-top: 48px; padding-bottom: 48px; }
+.i-hero h1 { max-width: 14ch; }
+.i-hero h1 em { font-style: normal; color: var(--accent); }
+.i-box { max-width: 640px; margin: 0 auto; background: var(--surface); border-radius: 24px; padding: 28px; box-shadow: 0 1px 2px rgba(6,24,39,.06), 0 8px 24px rgba(6,24,39,.07); }
+.i-box h2 { font-size: 26px; margin: 0 0 4px; }
+.i-box h2 + p { margin: 0 0 18px; color: var(--soft); }
+.campo { display: grid; gap: 6px; margin-bottom: 16px; }
+.campo label { font-size: 13px; font-weight: 700; color: var(--soft); text-transform: uppercase; letter-spacing: .04em; }
+.campo label span { font-weight: 500; text-transform: none; letter-spacing: 0; }
+.campo input { font: 500 17px var(--body); color: var(--text); background: var(--bg); border: 2px solid var(--border); border-radius: 14px; padding: 13px 14px; width: 100%; }
+.campo input:focus { outline: none; border-color: var(--secondary); background: #fff; }
+.sep { border: 0; border-top: 1px solid var(--border); margin: 8px 0 20px; }
+.pote { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.i-box .btn { width: 100%; border: 0; cursor: pointer; font-family: var(--body); font-size: 18px; min-height: 56px; }
+.i-box .btn[disabled] { opacity: .6; cursor: wait; }
+.priv { margin: 14px 0 0; font-size: 14px; color: var(--soft); }
+.erro { display: none; margin: 0 0 14px; padding: 12px 14px; border-radius: 12px; background: #FDE3D6; color: #A63A0C; font-weight: 500; }
+.regras { max-width: 640px; margin: 22px auto 0; padding: 0 8px 0 30px; color: var(--soft); font-size: 15px; }
+.regras li { margin: 4px 0; }
+.ok { text-align: center; padding: 18px 0 6px; }
+.ok svg { width: 64px; height: 64px; }
+.ok h2 { font-size: 34px; margin: 12px 0 6px; }
+.ok p { margin: 0 0 18px; color: var(--soft); }
+</style>
+</head>
+<body>
+
+<header class="bar"><div class="wrap">
+  <a class="logo" href="/" aria-label="Maré Boa">MAR<svg class="e-onda" viewBox="0 0 18 22" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" aria-hidden="true"><path d="M8.5 -2.5 12 -6"/><path d="M1.5 3c2.6-2.2 5-.1 7.5 0s4.9-2.2 7.5 0M1.5 11c2.6-2.2 5-.1 7.5 0s4.9-2.2 7.5 0M1.5 19c2.6-2.2 5-.1 7.5 0s4.9-2.2 7.5 0"/></svg><span class="logo-boa">BOA</span></a>
+  <nav class="menu"><a href="/">Início</a><a href="/pontos/">Pontos de pesca</a><a href="/defeso/">Defeso</a><a href="/parceria/">Parceria</a><a href="/parceria/#contato">Contato</a></nav>
+  <a class="btn btn-accent bar-cta" href="/baixar/">Baixar o app</a>
+</div></header>
+
+<section class="hero i-hero"><div class="wrap">
+  <div>
+    <h1>Ganhe <em>R$ 100</em> na sua loja preferida</h1>
+    <p>Indique uma loja de artigos ou equipamentos de pesca. Se ela fechar parceria com o Maré Boa, você ganha um vale-compras de R$ 100 lá.</p>
+  </div>
+</div></section>
+
+<section class="wrap section">
+  <form class="i-box" id="f" novalidate>
+    <div id="campos">
+      <h2>A loja</h2>
+      <p>Qual loja você quer ver no Maré Boa?</p>
+      <div class="campo"><label for="loja">Nome da loja</label><input id="loja" name="loja" maxlength="60" required autocomplete="off"></div>
+      <div class="campo"><label for="cidade">Cidade</label><input id="cidade" name="cidade" maxlength="40" required></div>
+      <div class="campo"><label for="contato_loja">Instagram ou WhatsApp da loja <span>(se souber)</span></label><input id="contato_loja" name="contato_loja" maxlength="80" autocomplete="off"></div>
+      <hr class="sep">
+      <h2>Você</h2>
+      <p>Pra gente te entregar o vale se a parceria fechar.</p>
+      <div class="campo"><label for="nome">Seu nome</label><input id="nome" name="nome" maxlength="60" required autocomplete="name"></div>
+      <div class="campo"><label for="contato">Seu WhatsApp ou Instagram</label><input id="contato" name="contato" maxlength="80" required></div>
+      <div class="pote" aria-hidden="true"><label for="site">Site</label><input id="site" name="site" tabindex="-1" autocomplete="off"></div>
+      <p class="erro" id="erro" role="alert"></p>
+      <button class="btn btn-accent" id="enviar" type="submit">Indicar loja</button>
+      <p class="priv">Seu nome e contato servem só pra falar com você sobre esta indicação. <a href="/privacidade/">Privacidade</a></p>
+    </div>
+    <div class="ok" id="ok" hidden>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#1E9E5A"/><path d="M19 33l9 9 17-19" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h2>Valeu!</h2>
+      <p>Indicação recebida. Se a loja fechar parceria, a gente te chama.</p>
+      <a class="btn btn-line" href="/indique/">Indicar outra loja</a>
+    </div>
+  </form>
+  <ul class="regras">
+    <li>O vale sai quando a loja paga o primeiro mês da parceria.</li>
+    <li>Se duas pessoas indicarem a mesma loja, vale a primeira indicação.</li>
+  </ul>
+</section>
+
+<footer><div class="wrap">
+  <div><strong>MARÉ BOA</strong><p>App de pesca da Grande Florianópolis. Feito em Floripa, por quem pesca, para quem pesca.</p></div>
+  <div><a href="/pontos/">Pontos de pesca</a><a href="/baixar/">Baixar o app</a><a href="/parceria/">Seja parceiro</a><a href="/defeso/">Defeso</a></div>
+  <div><a href="/privacidade/">Privacidade</a><a href="mailto:mareboa.app@gmail.com">mareboa.app@gmail.com</a></div>
+</div></footer>
+
+<script>
+(function () {
+  var URL_RPC = "https://wicjhqmnecyattviasqu.supabase.co/rest/v1/rpc/indicar_loja_site";
+  var KEY = "sb_publishable_Cf0eujlRYrXOy_cN_09wRw_-_Z9kZbx";
+  var $ = function (id) { return document.getElementById(id); };
+  var f = $("f"), btn = $("enviar"), erro = $("erro");
+  function falha(msg) { erro.textContent = msg; erro.style.display = "block"; }
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    erro.style.display = "none";
+    var v = function (id) { return $(id).value.trim(); };
+    if ($("site").value) { $("campos").hidden = true; $("ok").hidden = false; return; }
+    if (v("loja").length < 2 || v("cidade").length < 2 || v("nome").length < 2 || v("contato").length < 5) {
+      falha("Preencha o nome da loja, a cidade, seu nome e seu contato.");
+      return;
+    }
+    btn.disabled = true; btn.textContent = "Enviando...";
+    fetch(URL_RPC, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "apikey": KEY },
+      body: JSON.stringify({ p_loja: v("loja"), p_cidade: v("cidade"), p_contato_loja: v("contato_loja"), p_nome: v("nome"), p_contato: v("contato") })
+    }).then(function (r) {
+      if (r.ok) { $("campos").hidden = true; $("ok").hidden = false; window.scrollTo({ top: f.offsetTop - 90, behavior: "smooth" }); return; }
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        var m = (j && j.message) || "";
+        falha(m.indexOf("limite") >= 0 || m.indexOf("muitas") >= 0
+          ? "Você já mandou várias hoje. Tenta de novo amanhã."
+          : "Não deu pra enviar agora. Tenta de novo em instantes.");
+      });
+    }).catch(function () {
+      falha("Sem conexão. Confere a internet e tenta de novo.");
+    }).then(function () { btn.disabled = false; btn.textContent = "Indicar loja"; });
+  });
+})();
+</script>
+</body>
+</html>
