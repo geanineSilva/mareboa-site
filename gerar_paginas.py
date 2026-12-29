@@ -246,7 +246,7 @@ def main():
         depois = resto.split(fim, 1)[1]
         home.write_text(antes + ini + "\n" + cards + "\n" + fim + depois, encoding="utf-8")
 
-    urls = [f"{SITE}/", f"{SITE}/pontos/", f"{SITE}/parceria/", f"{SITE}/defeso/"] + [f"{SITE}/pontos/{p['pagina']}/" for p in todos]
+    urls = [f"{SITE}/", f"{SITE}/pontos/", f"{SITE}/parceria/", f"{SITE}/defeso/", f"{SITE}/indique/"] + [f"{SITE}/pontos/{p['pagina']}/" for p in todos]
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sitemap += [f"  <url><loc>{u}</loc><lastmod>{hoje.isoformat()}</lastmod></url>" for u in urls]
